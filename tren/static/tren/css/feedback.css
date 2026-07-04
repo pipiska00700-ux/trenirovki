@@ -1,0 +1,101 @@
+/* Общие стили для контейнера формы */
+form {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Контейнер для каждого поля (ваш <div>) */
+.form-field {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column; /* Элементы внутри блока строятся строго друг под другом */
+    align-items: flex-start;
+}
+
+/* Стили для подписей (Label) */
+.form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 8px;
+    text-transform: capitalize; /* Делает первую букву названия заглавной */
+}
+
+/* Основные стили для инпутов и текстовых зон (класс form-control из форм Django) */
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #495057;
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    box-sizing: border-box; /* Чтобы padding не раздувал ширину */
+    transition: all 0.2s ease-in-out; /* Плавная анимация при клике */
+}
+
+/* Эффект при клике на поле ввода (Фокус) */
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15);
+}
+
+/* Кастомизация поля даты, чтобы календарь выглядел аккуратно */
+input[type="date"].form-control {
+    min-height: 45px;
+}
+
+/* Красивая стилизация ошибок Django */
+.form-field .errorlist {
+    margin: 6px 0 0 0;
+    padding: 0;
+    list-style-type: none; /* Убирает маркеры-точки списка */
+    width: 100%;
+}
+
+.form-field .errorlist li {
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* Маленькая красная точка перед текстом ошибки */
+.form-field .errorlist li::before {
+    content: "•";
+    margin-right: 6px;
+    font-size: 16px;
+}
+
+/* Стильная кнопка отправки */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #4a90e2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+/* Эффект при наведении на кнопку */
+button[type="submit"]:hover {
+    background-color: #357abd;
+}
+
+/* Эффект при нажатии на кнопку */
+button[type="submit"]:active {
+    transform: scale(0.98);
+}

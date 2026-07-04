@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+отзыв
+{% endblock %}
+
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'tren/css/feedback.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/nav.css' %}">
+{% endblock %}
+
+{% block body %}
+{% include 'includes/nav2.html' %}
+<form method="post" novalidate >
+    {% csrf_token %}
+    {% for i in form %}
+        <div class="form-field">
+            {{ i.label_tag }}
+            {{ i }}
+            {{ i.errors }}
+        </div>
+    {% endfor %}
+
+<button type="submit" >отправить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Группы мышц
+{% endblock %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'tren/css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/types.css' %}">
+{% endblock %}
+
+{% block body %}
+{% include 'includes/nav2.html' %}
+
+<div class="muscles-container">
+    <h1 class="page-title">Выбор группы мышц</h1>
+    <p class="page-subtitle">Выберите целевую мышечную группу для просмотра списка доступных упражнений</p>
+    <div class="muscle-grid">
+        {% for i in info %}
+            <div class="muscle-card">
+                <a href="{% url 'types' slug2=i.slug2 %}">
+                    <div class="muscle-icon">{{ i.icon }}</div>
+                    <h2 class="muscle-name">{{ i.type }}</h2>
+                    <h2 class="muscle-name">{{ i.name }}</h2>
+                    <span class="muscle-btn">Открыть →</span>
+                </a>
+            </div>
+        {% empty %}
+            <p class="empty-message">Список групп мышц временно пуст.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

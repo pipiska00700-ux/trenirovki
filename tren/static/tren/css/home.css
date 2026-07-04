@@ -1,0 +1,135 @@
+/* Общий контейнер-обертка */
+.menu-wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Главные заголовки страницы */
+.menu-title {
+    font-size: 28px;
+    color: #1a202c;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.menu-subtitle {
+    font-size: 15px;
+    color: #718096;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Сетка для вертикального списка карточек */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Отступы между карточками */
+}
+
+/* Базовые стили для карточки */
+.menu-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ссылка растягивается на всю карточку */
+.menu-card a {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    text-decoration: none;
+    color: #2d3748;
+}
+
+/* Круглая иконка слева */
+.card-icon {
+    font-size: 28px;
+    width: 60px;
+    height: 60px;
+    background-color: #f7fafc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    transition: background-color 0.2s;
+}
+
+/* Контейнер с текстом внутри карточки */
+.card-info {
+    flex-grow: 1; /* Растягивает блок, уводя стрелочку в самый правый край */
+}
+
+.card-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+    transition: color 0.2s;
+}
+
+.card-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #718096;
+}
+
+/* Стрелочка в правой части */
+.card-arrow {
+    font-size: 20px;
+    color: #cbd5e0;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+/* --- Интерактивные эффекты при наведении (Hover) --- */
+.menu-card:hover {
+    transform: translateY(-4px); /* Карточка плавно приподнимается */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+}
+
+.menu-card:hover .card-arrow {
+    transform: translateX(5px); /* Стрелочка сдвигается вправо */
+}
+
+/* Кастомизация цветов для каждого отдельного раздела при наведении */
+.card-exercises:hover {
+    border-color: #3182ce;
+}
+.card-exercises:hover h3, .card-exercises:hover .card-arrow {
+    color: #3182ce;
+}
+.card-exercises:hover .card-icon {
+    background-color: #ebf8ff;
+}
+
+.card-calories:hover {
+    border-color: #38a169;
+}
+.card-calories:hover h3, .card-calories:hover .card-arrow {
+    color: #38a169;
+}
+.card-calories:hover .card-icon {
+    background-color: #e6fffa;
+}
+
+.card-feedback:hover {
+    border-color: #805ad5;
+}
+.card-feedback:hover h3, .card-feedback:hover .card-arrow {
+    color: #805ad5;
+}
+.card-feedback:hover .card-icon {
+    background-color: #faf5ff;
+}
+
+/* Эффект легкого сжатия при физическом клике */
+.menu-card:active {
+    transform: translateY(-1px);
+}

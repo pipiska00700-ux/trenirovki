@@ -1,0 +1,103 @@
+/* Основной контейнер страницы */
+.muscles-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Заголовки */
+.page-title {
+    font-size: 28px;
+    color: #1a202c;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.page-subtitle {
+    font-size: 15px;
+    color: #718096;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Адаптивная сетка (Grid) — автоматически распределяет карточки в зависимости от экрана */
+.muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Стилизация карточки */
+.muscle-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s ease-in-out;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Ссылка на всю площадь карточки */
+.muscle-card a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    text-decoration: none;
+    color: #2d3748;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Иконка группы мышц */
+.muscle-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+
+/* Название группы мышц внутри карточки */
+.muscle-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 15px 0;
+}
+
+/* Маленькая текстовая кнопка внизу карточки */
+.muscle-btn {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3182ce;
+    background-color: #ebf8ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+/* --- Интерактивные эффекты при наведении (Hover) --- */
+.muscle-card:hover {
+    transform: translateY(-5px); /* Приподнимание карточки вверх */
+    border-color: #3182ce;
+    box-shadow: 0 12px 20px rgba(49, 130, 206, 0.08);
+}
+
+.muscle-card:hover .muscle-icon {
+    transform: scale(1.15); /* Легкое увеличение иконки */
+}
+
+.muscle-card:hover .muscle-btn {
+    background-color: #3182ce;
+    color: #ffffff; /* Кнопка становится полностью синей */
+}
+
+/* Если список пуст */
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #718096;
+    font-style: italic;
+}

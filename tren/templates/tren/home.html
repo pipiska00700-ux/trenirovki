@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block link %}
+<link rel="stylesheet" href="{% static 'tren/css/home.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="menu-wrapper">
+    <h1 class="menu-title">Личный кабинет тренера</h1>
+    <p class="menu-subtitle">Выберите интересующий вас раздел, чтобы продолжить работу</p>
+
+    <div class="menu-grid">
+
+        <div class="menu-card card-exercises">
+            <a href="{% url 'home' %}">
+                <div class="card-icon">🏋️‍♂️</div>
+                <div class="card-info">
+                    <h3>Упражнения</h3>
+                    <p>Просмотр списка тренировок и планов занятий</p>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="menu-card card-calories">
+            <a href="{% url 'kalorii' %}">
+                <div class="card-icon">🍎</div>
+                <div class="card-info">
+                    <h3>Калькулятор калорий</h3>
+                    <p>Расчет суточной нормы и баланса БЖУ</p>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="menu-card card-feedback">
+            <a href="{% url 'feedback' %}">
+                <div class="card-icon">💬</div>
+                <div class="card-info">
+                    <h3>Оставьте отзыв</h3>
+                    <p>Поделитесь вашим мнением о тренировках</p>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+
