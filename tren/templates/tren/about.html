@@ -1,4 +1,11 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'tren/css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/nav, nav2.css' %}">
+{% endblock %}
+
 
 {% block title %}
 {{ info.name }}
@@ -6,8 +13,28 @@
 
 {% block body %}
 {% include 'includes/nav.html' %}
-<h2>упражнения {{ info.name }}</h2>
-<h3>{{info.description}}</h3>
-{{info.execution_steps}}
-<h2>по сложности {{info.complexity}} из 10</h2>
+
+<div class="exercise-container">
+    <!-- Шапка страницы -->
+    <header class="exercise-header">
+        <h1 class="exercise-title">{{ info.name }}</h1>
+        <div class="complexity-badge score-{{ info.complexity }}">
+            Сложность: <span>{{ info.complexity }}</span> / 10
+        </div>
+    </header>
+
+    <!-- Описание -->
+    <section class="exercise-section">
+        <h2 class="section-title">Описание</h2>
+        <p class="exercise-description">{{ info.description }}</p>
+    </section>
+
+    <!-- Техника выполнения -->
+    <section class="exercise-section">
+        <h2 class="section-title">Техника выполнения</h2>
+        <div class="execution-steps">
+            {{ info.execution_steps }}
+        </div>
+    </section>
+</div>
 {% endblock %}

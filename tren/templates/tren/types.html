@@ -6,8 +6,8 @@
 {% endblock %}
 
 {% block link %}
-    <link rel="stylesheet" href="{% static 'tren/css/nav.css' %}">
-    <link rel="stylesheet" href="{% static 'tren/css/types.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/nav, nav2.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/types, o_type.css' %}">
 {% endblock %}
 
 {% block body %}
@@ -19,10 +19,9 @@
     <div class="muscle-grid">
         {% for i in info %}
             <div class="muscle-card">
-                <a href="{% url 'types' slug2=i.slug2 %}">
+                <a href="{% url 'o_type' slug2=i.slug2 %}">
                     <div class="muscle-icon">{{ i.icon }}</div>
                     <h2 class="muscle-name">{{ i.type }}</h2>
-                    <h2 class="muscle-name">{{ i.name }}</h2>
                     <span class="muscle-btn">Открыть →</span>
                 </a>
             </div>
