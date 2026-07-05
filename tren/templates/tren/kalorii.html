@@ -6,7 +6,6 @@
 {% endblock %}
 
 {% block link %}
-<!-- Подключение внешнего CSS-файла из статики Django -->
 <link rel="stylesheet" href="{% static 'tren/css/kalorii.css' %}">
 <link rel="stylesheet" href="{% static 'tren/css/nav, nav2.css' %}">
 {% endblock %}
@@ -18,7 +17,7 @@
     <h2 class="main-title">Калькулятор калорий</h2>
     <p class="subtitle">Заполните форму ниже, чтобы узнать свою суточную норму калорий для поддержания веса.</p>
 
-    <form method="POST" class="styled-form">
+    <form method="POST" class="styled-form" novalidate>
         {% csrf_token %}
 
         <!-- Пол -->
@@ -39,19 +38,22 @@
         <!-- Вес -->
         <div class="form-group">
             <label for="weight" class="field-label">Вес (кг):</label>
-            <input type="number" id="weight" name="weight" class="input-field" required min="30" max="300" placeholder="70" value="{{ request.POST.weight }}">
+            <input type="number" id="weight" name="weight" class="input-field" required min="30" max="300"
+                   placeholder="70" value="{{ request.POST.weight }}">
         </div>
 
         <!-- Рост -->
         <div class="form-group">
             <label for="height" class="field-label">Рост (см):</label>
-            <input type="number" id="height" name="height" class="input-field" required min="100" max="250" placeholder="175" value="{{ request.POST.height }}">
+            <input type="number" id="height" name="height" class="input-field" required min="100" max="250"
+                   placeholder="175" value="{{ request.POST.height }}">
         </div>
 
         <!-- Возраст -->
         <div class="form-group">
             <label for="age" class="field-label">Возраст (лет):</label>
-            <input type="number" id="age" name="age" class="input-field" required min="12" max="100" placeholder="25" value="{{ request.POST.age }}">
+            <input type="number" id="age" name="age" class="input-field" required min="12" max="100" placeholder="25"
+                   value="{{ request.POST.age }}">
         </div>
 
         <!-- Активность -->
@@ -70,14 +72,14 @@
 
     <!-- Блок результата -->
     {% if total_calories %}
-        <div class="result-box">
-            <h2>Ваш результат:</h2>
-            <p><strong>Суточная норма: {{ total_calories }} ккал</strong></p>
-            <ul class="result-list">
-                <li class="result-item loss">Для похудения (дефицит 15%): {{ loss_calories }} ккал</li>
-                <li class="result-item gain">Для набора массы (профицит 15%): {{ gain_calories }} ккал</li>
-            </ul>
-        </div>
+    <div class="result-box">
+        <h2>Ваш результат:</h2>
+        <p><strong>Суточная норма: {{ total_calories }} ккал</strong></p>
+        <ul class="result-list">
+            <li class="result-item loss">Для похудения (дефицит 15%): {{ loss_calories }} ккал</li>
+            <li class="result-item gain">Для набора массы (профицит 15%): {{ gain_calories }} ккал</li>
+        </ul>
+    </div>
     {% endif %}
 </div>
 {% endblock %}

@@ -10,4 +10,5 @@ urlpatterns = [
     path('home/done', views.done, name='done'),
     path('home/o_type/<slug:slug2>/', views.o_type, name='o_type'),
     path('home/about/<slug:slug>/', views.about, name='about'),
+    path('home/kalori/', views.kalori, name='kalori'),
 ]

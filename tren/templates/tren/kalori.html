@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Калькулятор калорий
+{% endblock %}
+
+{% block link %}
+<link rel="stylesheet" href="{% static 'tren/css/kalorii.css' %}">
+<link rel="stylesheet" href="{% static 'tren/css/nav, nav2.css' %}">
+{% endblock %}
+
+
+{% block body %}
+<div class="calculator-container">
+    <h2 class="main-title">Калькулятор калорий</h2>
+    <p class="subtitle">Заполните форму ниже, чтобы узнать свою суточную норму калорий для поддержания веса.</p>
+
+    <form method="post" class="styled-form" novalidate>
+        {% csrf_token %}
+        {% for i in form %}
+        <div class="form-field">
+            {{ i.label_tag }}
+            {{ i }}
+            {{ i.errors }}
+        </div>
+        {% endfor %}
+        <button type="submit">Рассчитать калории</button>
+    </form>
+    {% if total_calories %}
+    <h2>Ваш результат:</h2>
+    <p><strong>Суточная норма: {{ total_calories }} ккал</strong></p>
+    <ul class="result-list">
+        <li class="result-item loss">Для похудения (дефицит 15%): {{ loss_calories }} ккал</li>
+        <li class="result-item gain">Для набора массы (профицит 15%): {{ gain_calories }} ккал</li>
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

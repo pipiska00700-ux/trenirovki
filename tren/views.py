@@ -1,7 +1,7 @@
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Tren, Feedbacks, Types
-from tren.forms import TrenForm
+from tren.forms import TrenForm, KaloriiForm
 
 
 # Create your views here.
@@ -111,3 +111,44 @@ def kalorii(request):
             context['error'] = "Пожалуйста, введите корректные числовые значения."
 
     return render(request, 'tren/kalorii.html', context)  # Укажите здесь ваше имя HTML-файла
+
+def kalori(request):
+    if request.method == 'POST':
+        form = KaloriiForm(request.POST)
+        if form.is_valid():
+            context = {}
+            print(form.cleaned_data)
+            gender = form.cleaned_data['gender']
+            weight_raw = form.cleaned_data['weight']
+            height_raw = form.cleaned_data['height']
+            age_raw = form.cleaned_data['age']
+            activity_raw = form.cleaned_data['activity']
+
+            weight = float(weight_raw)
+            height = float(height_raw)
+            age = float(age_raw)
+            activity = float(activity_raw)
+
+            if weight > 0 and height > 0 and age > 0:
+                if gender == 'male':
+                    bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5
+                else:
+                    bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161
+
+                total_calories = round(bmr * activity)
+
+                context['total_calories'] = total_calories
+                context['loss_calories'] = round(total_calories * 0.85)
+                context['gain_calories'] = round(total_calories * 1.15)
+                context['form'] = KaloriiForm(request.POST)
+            return render(request, 'tren/kalori.html', context)
+
+        context = {
+            'form': form,
+        }
+        return render(request, 'tren/kalori.html', context)
+    form = KaloriiForm()
+    context = {
+        'form': form,
+    }
+    return render(request, 'tren/kalori.html', context)
