@@ -1,31 +1,33 @@
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Tren, Feedbacks
+from .models import Tren, Feedbacks, Types
 from tren.forms import TrenForm
 
 
 # Create your views here.
+
+
 def home(request):
     return render(request, 'tren/home.html')
 
 
 def types(request):
-    raw_data = Tren.objects.values('type', 'slug2', 'icon').distinct()
+    tren_types = Types.objects.all()
     context = {
-        'info': raw_data,
+        'info': tren_types,
     }
     return render(request, 'tren/types.html', context)
 
 
 def o_type(request, slug2):
-    name = Tren.objects.filter(slug2=slug2).values_list('name')
-    trens = Tren.objects.filter(slug2=slug2)
+    type = Types.objects.get(slug2=slug2)
+    Tren_list = type.tren_set.all()
     context = {
-        'info': trens,
-        'name': name,
-
+        'type': type,
+        'tren_list': Tren_list,
     }
     return render(request, 'tren/o_type.html', context)
+
 
 def about(request, slug):
     info = get_object_or_404(Tren, slug=slug)
@@ -33,8 +35,6 @@ def about(request, slug):
         'info': info
     }
     return render(request, 'tren/about.html', context)
-
-
 
 
 def feedback(request):
@@ -52,10 +52,10 @@ def feedback(request):
                 date_of_birth=date_of_birth,
                 feedback=feedback)
             context = {
-                'name': name ,
+                'name': name,
                 'surname': surname,
                 'date_of_birth': date_of_birth,
-                'feedback': feedback ,
+                'feedback': feedback,
             }
             return render(request, 'tren/done.html', context)
         context = {
@@ -68,9 +68,9 @@ def feedback(request):
     }
     return render(request, 'tren/feedback.html', context)
 
+
 def done(request):
     return render(request, 'tren/done.html')
-
 
 
 def kalorii(request):
@@ -78,10 +78,9 @@ def kalorii(request):
 
     if request.method == 'POST':
         try:
-            # Получаем строки и сразу безопасно преобразуем их в числа
+
             gender = request.POST.get('gender', 'male')
 
-            # Если поле пустое, используем 0, чтобы float() не упал
             weight_raw = request.POST.get('weight') or '0'
             height_raw = request.POST.get('height') or '0'
             age_raw = request.POST.get('age') or '0'

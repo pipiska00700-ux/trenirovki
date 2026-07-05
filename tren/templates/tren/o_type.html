@@ -4,7 +4,7 @@
 
 
 {% block link %}
-    <link rel="stylesheet" href="{% static 'tren/css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'tren/css/nav, nav2.css' %}">
     <link rel="stylesheet" href="{% static 'tren/css/types, o_type.css' %}">
 {% endblock %}
 
@@ -27,10 +27,10 @@
     <h1 class="page-title">Выбор упражнения</h1>
     <p class="page-subtitle">Перед вами список упражнений, выберите одно</p>
     <div class="muscle-grid">
-        {% for i in info %}
+        {% for i in tren_list %}
             <div class="muscle-card">
                 <a href="{% url 'about' slug=i.slug %}">
-                    <div class="muscle-icon">{{ i.icon }}</div>
+                    <div class="muscle-icon">{{ type.icon }}</div>
                     <h2 class="muscle-name">{{ i.name }}</h2>
                     <span class="muscle-btn">Открыть →</span>
                 </a>

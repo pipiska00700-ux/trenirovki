@@ -2,27 +2,46 @@ from django.utils import timezone
 
 from django.core.validators import MinLengthValidator
 from django.db import models
-from django.utils.text import slugify
-
+from slugify import slugify
 
 # Create your models here.
-class Tren(models.Model):
-    name = models.CharField(max_length=200)
-    description = models.TextField(null=True, blank=True)
-    execution_steps = models.TextField(null=True, blank=True)
-    complexity = models.IntegerField()
-    slug = models.SlugField(max_length=200, unique=True, blank=True, null=True)
-    type = models.CharField(max_length=200, blank=True, null=True)
-    slug2 = models.SlugField(max_length=200, blank=True, null=True)
-    icon = models.CharField(max_length=10, blank=True, null=True, default='💪')
 
-    def __str__(self):
-        return f'{self.name} -  {self.type}, {self.icon}'
+
+
+class Types(models.Model):
+    type = models.CharField(null=True, blank=True, max_length=50)
+    icon = models.CharField(null=True, blank=True, max_length=50, default='💪')
+    slug2 = models.SlugField(max_length=100 , blank=True, null=True)
 
     def save(self, *args, **kwargs):
         if not self.slug2 or self.slug2.strip() == "":
             self.slug2 = slugify(self.type)
         super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f'{self.type}, {self.slug2} {self.icon}'
+
+
+
+
+class Tren(models.Model):
+    name = models.CharField(max_length=200, null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    execution_steps = models.TextField(null=True, blank=True)
+    complexity = models.IntegerField(null=True, blank=True)
+    slug = models.SlugField(max_length=200, blank=True, null=True)
+    type = models.ForeignKey(Types, on_delete=models.CASCADE, null=True, blank=True)
+
+    def __str__(self):
+        return f'{self.name} - {self.type}'
+
+    def save(self, *args, **kwargs):
+        if not self.slug or self.slug.strip() == "":
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+
+
 
 
 class Feedbacks(models.Model):
